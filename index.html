@@ -382,7 +382,7 @@ nav ul a:hover{background:var(--soft)}nav ul a.b{color:var(--sea)}
 .facade{background:var(--deep2);border-radius:24px;padding:18px}
 .facade svg{width:100%;height:auto;display:block}
 .viewer{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#2f8f9b 0%,#0d5561 55%,#07363e 100%)}
-.viewer .stage{position:relative;height:clamp(380px,48vw,560px);cursor:grab;touch-action:pan-y}
+.viewer .stage{position:relative;height:clamp(420px,52vw,640px);cursor:grab;touch-action:pan-y}
 .viewer .stage:active{cursor:grabbing}
 .viewer canvas{display:block;width:100%;height:100%}
 .modes{position:absolute;left:14px;top:14px;display:flex;background:rgba(4,30,35,.6);border-radius:999px;padding:4px;backdrop-filter:blur(6px)}
@@ -694,8 +694,8 @@ const U=[
  {id:'S5',fl:'2. kat',lv:2,side:'zapad',m2:65.55,sold:false,rooms:[['Ulaz/hodnik',3.9],['Dnevni boravak',27.6],['Kupaonica',4.5],WC,['Spavaća soba 1',10.9],['Spavaća soba 2',11.4],['Natkrivena terasa',9]],txt:'Stan na vrhu zgrade s pogledom, velikim dnevnim boravkom od 27,6 m² i natkrivenom terasom.'},
  {id:'S6',fl:'2. kat',lv:2,side:'istok',m2:63.82,sold:false,rooms:[['Ulaz/hodnik',3.9],['Dnevni boravak',26.2],['Kupaonica',4.5],WC,['Spavaća soba',10.9],['Spavaća soba 2',11.4],['Natkrivena terasa',7.7]],txt:'Stan na vrhu zgrade s jednostavnim, svijetlim rasporedom i pogledom.'}
 ];
-// Zgrada A: stanje prema postojećoj stranici
-const A=[['S1','Prizemlje',99.08,0],['S2','Prizemlje',86.48,0],['S3','1. kat',65.55,1],['S4','1. kat',63.82,1],['S5','2. kat',65.55,0],['S6','2. kat',63.82,0]];
+// Zgrada A: prodani S1, S2 i S3, ostali slobodni
+const A=[['S1','Prizemlje',99.08,1],['S2','Prizemlje',86.48,1],['S3','1. kat',65.55,1],['S4','1. kat',63.82,0],['S5','2. kat',65.55,0],['S6','2. kat',63.82,0]];
 const eur=n=>new Intl.NumberFormat('hr-HR',{maximumFractionDigits:0}).format(n)+' €';
 const m2=n=>new Intl.NumberFormat('hr-HR',{minimumFractionDigits:2}).format(n)+' m²';
 const free=U.filter(u=>!u.sold);
@@ -791,7 +791,7 @@ sug.innerHTML=FAQ.slice(0,8).map((f,i)=>`<button type="button" data-i="${i}">${f
 sug.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.i];say(f.q,'me');reply(f.q)};
 frm.onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;say(v,'me');q.value='';reply(v)};
 }
-document.getElementById('alist').innerHTML=A.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · ${m2(a[2])}</span><span class="pill ${a[3]?'no':'q'}" style="margin-top:6px">${a[3]?'Prodano':'Cijena na upit'}</span></div>`).join('');
+document.getElementById('alist').innerHTML=A.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · ${m2(a[2])}</span><span class="pill ${a[3]?'no':'ok'}" style="margin-top:6px">${a[3]?'Prodano':'Slobodno'}</span></div>`).join('');
 document.getElementById('pick').innerHTML='<option value="">Bilo koji slobodan stan</option>'+free.map(u=>`<option value="B-${u.id}">Zgrada B · ${u.id} · ${u.fl} · ${eur(u.m2*PRICE)}</option>`).join('');
 const G=[['hero','Vizualizacija projekta: zgrade, vrtovi i parking'],['zgrada-a-3','Zgrada A, ulaz i popločeni parking, stvarna fotografija'],['garden','Privatni vrt i terasa bez rubova u prizemlju'],['aerial','Pogled iz zraka na projekt'],['side','Zgrade i vrtovi'],['living','Dnevni boravak'],['lounge','Dnevni boravak s izlazom na terasu'],['kitchen','Kuhinja'],['bath','Kupaonica']];
 const gal=document.getElementById('gal');
@@ -809,6 +809,7 @@ document.getElementById('frm').addEventListener('submit',e=>{e.preventDefault();
 </script>
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
+<script src="js/RoomEnvironment.js"></script>
 <script src="js/zgrada3d.js"></script>
 </body>
 </html>
