@@ -1,6 +1,6 @@
 # MP Premium · Biograd na Moru · Zgrada B
 
-Statična web stranica za stambeni projekt na Putu Grande u Biogradu na Moru: završena **zgrada A** i nova **zgrada B** (6 stanova, 4.000 €/m², ulaz s istočne strane).
+Statična web stranica za stambeni projekt u Biogradu na Moru: završena **zgrada A** (Put Grande) i nova **zgrada B** (Ulica Krešimira Ćosića 1) (6 stanova, 4.000 €/m², ulaz s istočne strane).
 
 ## Pokretanje
 Nema build koraka. Otvorite `index.html` u pregledniku ili poslužite mapu bilo kojim statičkim serverom:
