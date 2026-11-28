@@ -320,6 +320,7 @@ p{margin:0 0 1em;max-width:68ch}
 .whygrid h3{font-size:22px;margin-bottom:8px}.whygrid p{font-size:15px;margin:0;opacity:.85}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .trio figure{margin:0}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.build{margin-top:40px}.build h3{color:#fff;font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}.build>p{color:#cfe3e1;margin:0 0 18px}
 .trio figcaption{font-size:14px;margin-top:8px;opacity:.75}
 .credit{font-size:13px;opacity:.65;margin-top:18px}
 .faq{margin-top:28px;display:grid;gap:10px;max-width:900px}
@@ -559,6 +560,15 @@ footer{background:#041f24;color:#9fbcbc;font-size:14px;padding:28px max(5vw,16px
         <tbody id="tb"></tbody>
       </table>
     </div>
+    <div class="build">
+      <h3>Zgrada B danas: radovi teku prema planu</h3>
+      <p>Stvarne fotografije gradilišta iz studenog 2026. Prizemlje je izliveno i ozidano, a kreće ploča prvog kata. Useljenje je planirano za studeni 2027.</p>
+      <div class="trio">
+        <figure><img src="img/gradiliste-jug.webp" alt="Gradilište zgrade B s južne strane: prizemlje izliveno i ozidano, armatura za ploču prvog kata" loading="lazy" width="1500" height="1125"><figcaption>Pogled s juga: prizemlje i kutne lođe</figcaption></figure>
+        <figure><img src="img/gradiliste-istok.webp" alt="Gradilište zgrade B s istočne strane, gdje će biti ulaz" loading="lazy" width="1125" height="1500"><figcaption>Istočna strana, ovdje će biti ulaz</figcaption></figure>
+        <figure><img src="img/gradiliste-sjever.webp" alt="Pogled sa sjevera: temelji zgrade B lijevo, završena zgrada A u pozadini" loading="lazy" width="1500" height="1125"><figcaption>Sa sjevera: zgrada B lijevo, zgrada A u pozadini</figcaption></figure>
+      </div>
+    </div>
     <p class="note"><b style="color:#fff">Popust 200 €/m²</b> uz uplatu 50 % cijene do siječnja 2027. Cijena je izračunata kao ukupna površina stana × 4.000 €/m², PDV je uključen. Svaki stan uključuje 2 parkirna mjesta. Stanovi se prodaju nenamješteni, a na slikama je prikazan prijedlog uređenja.</p>
   </div>
 </section>
@@ -793,7 +803,7 @@ frm.onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;say(v,'m
 }
 document.getElementById('alist').innerHTML=A.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · ${m2(a[2])}</span><span class="pill ${a[3]?'no':'ok'}" style="margin-top:6px">${a[3]?'Prodano':'Slobodno'}</span></div>`).join('');
 document.getElementById('pick').innerHTML='<option value="">Bilo koji slobodan stan</option>'+free.map(u=>`<option value="B-${u.id}">Zgrada B · ${u.id} · ${u.fl} · ${eur(u.m2*PRICE)}</option>`).join('');
-const G=[['hero','Vizualizacija projekta: zgrade, vrtovi i parking'],['zgrada-a-3','Zgrada A, ulaz i popločeni parking, stvarna fotografija'],['garden','Privatni vrt i terasa bez rubova u prizemlju'],['aerial','Pogled iz zraka na projekt'],['side','Zgrade i vrtovi'],['living','Dnevni boravak'],['lounge','Dnevni boravak s izlazom na terasu'],['kitchen','Kuhinja'],['bath','Kupaonica']];
+const G=[['hero','Vizualizacija projekta: zgrade, vrtovi i parking'],['zgrada-a-3','Zgrada A, ulaz i popločeni parking, stvarna fotografija'],['zgrada-a-zapad','Zgrada A, zapadno pročelje s roletama i parkingom, stvarna fotografija'],['garden','Privatni vrt i terasa bez rubova u prizemlju'],['aerial','Pogled iz zraka na projekt'],['side','Zgrade i vrtovi'],['living','Dnevni boravak'],['lounge','Dnevni boravak s izlazom na terasu'],['kitchen','Kuhinja'],['bath','Kupaonica']];
 const gal=document.getElementById('gal');
 gal.innerHTML=G.map(g=>`<figure><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
 const step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};

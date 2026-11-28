@@ -72,8 +72,8 @@
       g.fillRect(Math.random() * w, Math.random() * h, sz, sz);
     }
   };
-  const stuccoT = canvasTex(256, 256, (g, w, h) => speckle(g, w, h, '#eee3d3', 9000, 0.16, 1.5), 4, 4);
-  const stripeT = canvasTex(256, 256, (g, w, h) => speckle(g, w, h, '#55595b', 9000, 0.18, 1.5), 2, 4);
+  const stuccoT = canvasTex(256, 256, (g, w, h) => speckle(g, w, h, '#f3efe7', 9000, 0.12, 1.5), 4, 4);
+  const stripeT = canvasTex(256, 256, (g, w, h) => speckle(g, w, h, '#5b5f62', 9000, 0.14, 1.5), 2, 4);
   const grassT = canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = '#4f8a2e'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 26000; i++) {
@@ -100,6 +100,18 @@
       y += rh;
     }
   }, 6, 1);
+  // crveni kupa kanalica (kao na fotografijama zgrade A)
+  const tileT = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#9c3f24'; g.fillRect(0, 0, w, h);
+    const rows = 8, cols = 10, rh = h / rows, cw = w / cols;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * cw + (r % 2) * cw / 2, y = r * rh, l = 40 + Math.random() * 9, hue = 12 + Math.random() * 6;
+      const gr = g.createLinearGradient(x, 0, x + cw, 0);
+      gr.addColorStop(0, `hsl(${hue},58%,${l - 9}%)`); gr.addColorStop(0.5, `hsl(${hue},62%,${l + 5}%)`); gr.addColorStop(1, `hsl(${hue},58%,${l - 11}%)`);
+      g.fillStyle = gr; g.fillRect(x + 1, y, cw - 2, rh - 3);
+      g.fillStyle = 'rgba(40,12,6,0.45)'; g.fillRect(x, y + rh - 3, cw, 3);
+    }
+  }, 34, 7);
   const shutterT = canvasTex(64, 64, (g, w, h) => {
     g.fillStyle = '#6f7477'; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += 4) { g.fillStyle = '#5a5f62'; g.fillRect(0, y, w, 1); g.fillStyle = '#8a8f92'; g.fillRect(0, y + 1, w, 1); }
@@ -114,7 +126,10 @@
     glassWin: new T.MeshPhysicalMaterial({ color: 0x1d2a33, roughness: 0.06, metalness: 0.1, envMapIntensity: 1.4 }),
     rail: new T.MeshPhysicalMaterial({ color: 0x23394a, roughness: 0.05, metalness: 0.15, transparent: true, opacity: 0.62, envMapIntensity: 1.3 }),
     shutter: M({ map: shutterT, roughness: 0.6 }),
-    roof: M({ color: 0x34383a, roughness: 0.85, envMapIntensity: 0.12 }),
+    roof: M({ map: tileT, roughness: 0.78, envMapIntensity: 0.25 }),
+    ac: M({ color: 0xf2f2ef, roughness: 0.5 }),
+    lav: M({ color: 0x8a7fae, roughness: 0.9, envMapIntensity: 0.2 }),
+    line: M({ color: 0xf2f2f2, roughness: 0.7 }),
     gutter: M({ color: 0x2a2c2e, roughness: 0.5 }),
     grass: M({ map: grassT }),
     pave: M({ map: paveT }),
@@ -194,15 +209,20 @@
       box(N, H, D - N, mat.wall, -W / 2 + N / 2, cy, -N / 2, shell);
       box(N, H, D - N, mat.wall, W / 2 - N / 2, cy, -N / 2, shell);
       // tamni antracit pojas
-      box(0.05, H, 1.7, mat.stripe, -W / 2 - 0.03, cy, -1.2, shell);
-      box(1.7, H, 0.05, mat.stripe, -3.2, cy, -D / 2 - 0.03, shell);
+      box(0.05, H, 2.6, mat.stripe, -W / 2 - 0.03, cy, -1.4, shell);          // zapad: središnji tamni pojas
+      box(6.6, H, 0.05, mat.stripe, 0, cy, -D / 2 - 0.03, shell);           // sjever: široka tamna ploha
       box(1.7, H, 0.05, mat.stripe, -W / 2 + N + 1.4, cy, D / 2 + 0.03, shell);
       // prozori s roletama
       const wy = lv === 0 ? 1.25 : 1.5, wh = lv === 0 ? 2.1 : 1.6;
       windowAt(shell, 1.6, wy, D / 2 + 0.02, 1.1, wh, 'z');
       windowAt(shell, -W / 2 + N + 2.9, 1.5, D / 2 + 0.02, 0.6, 0.7, 'z', 0.3);
-      [-5.6, -1.2, 3.2, 6.0].forEach((x, i) => windowAt(shell, x, i % 2 ? 1.5 : wy, -D / 2 - 0.02, i % 2 ? 0.7 : 1.2, i % 2 ? 0.8 : wh, 'z'));
-      [-3.4, 0.6].forEach(z => windowAt(shell, -W / 2 - 0.02, 1.5, z, 1.1, 1.6, 'x'));
+      // sjever: po dva prozora u tamnoj plohi
+      if (lv > 0) [-1.9, 1.9].forEach(x => windowAt(shell, x, 1.55, -D / 2 - 0.04, 0.75, 0.75, 'z', 0.2));
+      else windowAt(shell, 1.9, 1.55, -D / 2 - 0.04, 0.75, 0.75, 'z', 0.2);
+      // zapad: prozori s roletama u bijelom dijelu, mali prozor u tamnom pojasu
+      windowAt(shell, -W / 2 - 0.02, wy, 2.2, 1.2, wh, 'x', 0.55);
+      windowAt(shell, -W / 2 - 0.04, 1.6, -1.4, 0.6, 0.85, 'x', 0.15);
+      windowAt(shell, -W / 2 - 0.02, lv === 0 ? 1.1 : 1.5, -3.9, 1.0, lv === 0 ? 2.2 : 1.3, 'x', 0.7);
       [-4.2, -0.6].forEach(z => windowAt(shell, W / 2 + 0.02, 1.5, z, 1.1, 1.6, 'x'));
       // velike staklene stijene prema lođama
       [-1, 1].forEach(s => {
@@ -246,11 +266,29 @@
     box(W + 2.75, 0.16, 0.08, mat.gutter, 0, 0.36, -(D + 2.7) / 2, roofG);
     box(0.08, 0.16, D + 2.75, mat.gutter, (W + 2.7) / 2, 0.36, 0, roofG);
     box(0.08, 0.16, D + 2.75, mat.gutter, -(W + 2.7) / 2, 0.36, 0, roofG);
-    const roof = new T.Mesh(new T.ConeGeometry(1, 1.5, 4, 1), mat.roof);
+    const roof = new T.Mesh(new T.ConeGeometry(1, 2.3, 4, 1), mat.roof);
     roof.rotation.y = Math.PI / 4; roof.scale.set((W + 2.5) / Math.SQRT2, 1, (D + 2.5) / Math.SQRT2);
-    roof.position.y = 1.17; roof.castShadow = true; roofG.add(roof);
-    const pipe = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 9.3, 8), mat.gutter);
-    pipe.position.set(-W / 2 + N + 0.1, 4.65, D / 2 + 0.1); root.add(pipe);
+    roof.position.y = 1.57; roof.castShadow = true; roofG.add(roof);
+    // tri dimnjaka sa šeširićem
+    [[-3.4, -1.2], [0.8, 0.6], [4.2, -0.8]].forEach(([x, z]) => {
+      box(0.7, 1.9, 0.7, mat.white, x, 1.6, z, roofG);
+      box(0.95, 0.12, 0.95, mat.gutter, x, 2.6, z, roofG);
+      box(0.5, 0.22, 0.5, mat.white, x, 2.78, z, roofG);
+    });
+    // olučne vertikale na uglovima
+    [[-W / 2 - 0.08, D / 2 - N - 0.1], [-W / 2 - 0.08, -D / 2 + 0.1], [W / 2 + 0.08, -D / 2 + 0.1], [-W / 2 + N + 0.1, D / 2 + 0.1]].forEach(([x, z]) => {
+      const pipe = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 9.3, 8), mat.gutter);
+      pipe.position.set(x, 4.65, z); pipe.castShadow = true; root.add(pipe);
+    });
+    // sjever: tamna nadstrešnica sa 6 klima jedinica iznad ulaza u prizemlju
+    box(6.2, 0.14, 1.2, mat.gutter, 0, 2.7, -D / 2 - 0.6, root);
+    for (let i = 0; i < 6; i++) {
+      const x = -2.5 + i;
+      box(0.82, 0.55, 0.32, mat.ac, x, 3.06, -D / 2 - 0.5, root);
+      const fan = new T.Mesh(new T.CircleGeometry(0.19, 16), mat.gutter);
+      fan.position.set(x + 0.13, 3.06, -D / 2 - 0.67); fan.rotation.y = Math.PI; root.add(fan);
+    }
+    if (!isB) { box(1.1, 2.3, 0.1, mat.door, -1.2, 1.15, -D / 2 - 0.06, root); box(1.4, 0.1, 0.06, mat.frame, -1.2, 2.35, -D / 2 - 0.08, root); }
     return { root, floors, roofG, units };
   }
 
@@ -262,10 +300,17 @@
   box(2.4, 0.12, 3, mat.tiles, W / 2 + 1.2, 0.06, 1.5, scene, false);
   const marker = new T.Object3D(); marker.position.set(W / 2 + 2.2, 3.6, 1.5); scene.add(marker);
 
+  // popločeni parking na zapadu s bijelim linijama, lavanda uz pročelje
+  [24, 0].forEach(zc => {
+    box(5, 0.06, 12, mat.pave, -11.4, 0.035, zc, scene, false);
+    for (let k = -2; k <= 2; k++) box(4.2, 0.02, 0.14, mat.line, -11.6, 0.075, zc + k * 2.6, scene, false);
+    for (let k = 0; k < 9; k++) blob(0.3 + Math.random() * 0.1, mat.lav, -8.45, 0.25, zc + 5.4 - k * 0.7, 0.7);
+  });
+
   // vegetacija oko zgrada
   olive(-11.5, 13.5, 1.1); olive(12.6, 18, 1); olive(-11, -8, 0.9); olive(13, -6, 0.9);
   palm(-4, 39); palm(-9.5, 9.5);
-  bush(-12, 3); bush(-12.2, -2.5, 0.5); bush(5, 31.5, 0.7); bush(-2, 31.3, 0.5); bush(9.6, 30.5, 0.55); bush(9.6, 6, 0.55);
+  bush(5, 31.5, 0.7); bush(-2, 31.3, 0.5); bush(9.6, 30.5, 0.55); bush(9.6, 6, 0.55);
   [-6, -3, 0, 3].forEach(x => cypress(x, -8.6));
   box(6.6, 0.1, 3.6, mat.tiles, -8.6, 0.03, 31, scene, false);
   const pool = new T.Mesh(new T.BoxGeometry(6, 0.1, 3), M({ color: 0x3fc4d8, roughness: 0.08, envMapIntensity: 1.2 }));
