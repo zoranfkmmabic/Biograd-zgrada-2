@@ -218,6 +218,28 @@ p{margin:0 0 1em;max-width:68ch}
 .trio figure{margin:0}.trio img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
 .trio figcaption{font-size:14px;margin-top:8px;opacity:.75}
 .credit{font-size:13px;opacity:.65;margin-top:18px}
+.faq{margin-top:28px;display:grid;gap:10px;max-width:900px}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font:650 19px/1.3 Fraunces,serif;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:400 26px/1 Manrope;color:var(--sea)}.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 18px;color:var(--mute)}
+.chatbtn{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px;border:0;border-radius:999px;background:var(--sea);color:#04282c;font:700 16px Manrope,sans-serif;box-shadow:0 10px 30px rgba(4,30,35,.35);cursor:pointer}
+.chat{position:fixed;right:18px;bottom:84px;z-index:41;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;color:#0f2126;border-radius:20px;box-shadow:0 20px 60px rgba(4,30,35,.4);overflow:hidden}
+.chat[hidden]{display:none}
+.chathead{display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;padding:14px 16px}
+.chathead span{display:block;font-size:13px;color:#cfe3e1}.chathead b{font:650 18px Fraunces,serif}
+.chathead button{width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+.chatlog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f4f8f7}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45}
+.msg.bot{background:#fff;border:1px solid #dbe5e4;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--deep);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{color:#0b4a55;font-weight:700}
+.chatsug{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid #e3ebea}
+.chatsug button{flex:none;border:1px solid #b9dcd8;background:#fff;color:#0b4a55;border-radius:999px;padding:8px 12px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.chatin{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e3ebea}
+.chatin input{flex:1;color:#0f2126;background:#fff;border:1px solid #cfdcdb;border-radius:999px;padding:0 14px;min-height:44px;font:16px Manrope}
+.chatin button{width:44px;height:44px;border-radius:50%;border:0;background:var(--sea);color:#04282c;font-size:18px;cursor:pointer}
+@media(max-width:600px){.chatbtn span{display:none}.chatbtn{padding:0 16px}.chat{right:12px;bottom:80px}}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
@@ -341,6 +363,7 @@ footer{background:#041f24;color:#9fbcbc;font-size:14px;padding:28px max(5vw,16px
     <li><a href="#kvaliteta">Kvaliteta</a></li>
     <li><a href="#biograd">Zašto Biograd</a></li>
     <li><a href="#lokacija">Lokacija</a></li>
+    <li><a href="#pitanja">Pitanja</a></li>
     <li><a class="c" href="#kontakt">Kontakt</a></li>
   </ul>
 </div></nav>
@@ -520,6 +543,14 @@ footer{background:#041f24;color:#9fbcbc;font-size:14px;padding:28px max(5vw,16px
   </div>
 </section>
 
+<section class="band soft" id="pitanja">
+  <div class="wrap">
+    <h2>Najčešća pitanja kupaca</h2>
+    <p class="lead" style="margin-top:14px">Niste pronašli odgovor? Pitajte nas u chatu dolje desno ili nas nazovite.</p>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
 <section class="band contact" id="kontakt">
   <div class="wrap cgrid">
     <div>
@@ -537,6 +568,13 @@ footer{background:#041f24;color:#9fbcbc;font-size:14px;padding:28px max(5vw,16px
     </form>
   </div>
 </section>
+<button class="chatbtn" id="chatbtn" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Pitajte nas</span></button>
+<div class="chat" id="chat" role="dialog" aria-label="Pitanja o stanovima" hidden>
+  <div class="chathead"><div><b>MP Premium</b><span>Odgovori o stanovima u zgradi B</span></div><button id="chatx" aria-label="Zatvori chat">×</button></div>
+  <div class="chatlog" id="chatlog" aria-live="polite"></div>
+  <div class="chatsug" id="chatsug"></div>
+  <form class="chatin" id="chatin"><input id="chatq" placeholder="Upišite pitanje…" autocomplete="off" aria-label="Vaše pitanje"><button aria-label="Pošalji">➤</button></form>
+</div>
 <footer><div class="wrap">© MP Premium Real Estate d.o.o. · Biograd na Moru, Put Grande · Prikazi su vizualizacije; stanovi se prodaju nenamješteni.</div></footer>
 
 <script>
@@ -609,6 +647,46 @@ fac.addEventListener('keydown',e=>{const g=e.target.closest('.unit');if(g&&(e.ke
 tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r){pick(r.dataset.id);document.getElementById('zgrada-b').scrollIntoView()}});
 det.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)document.getElementById('pick').value='B-'+a.dataset.ask});
 draw();
+
+// ČESTA PITANJA: jedan izvor za odjeljak „Pitanja”, chat i schema.org
+const FAQ=[
+ {q:'Kolika je cijena i što je uključeno?',k:['cijen','kosta','košta','eur','€','skup','uključen','ukljucen','parking','parkir','garaž'],a:'Cijena je 4.000 €/m² za sve stanove u zgradi B. Slobodni stanovi koštaju od 255.280 € (S4 i S6) do 262.200 € (S5). U cijenu su uključena 2 parkirna mjesta, klima-uređaj u svakoj prostoriji i potpuno opremljena kupaonica te dodatni WC.'},
+ {q:'Koji su stanovi još slobodni?',k:['slobod','dostup','prodan','ostal'],a:'U zgradi B slobodni su S4 (1. kat, istok, 63,82 m²), S5 (2. kat, zapad, 65,55 m²) i S6 (2. kat, istok, 63,82 m²). Prizemlje i zapadni stan na 1. katu su prodani.'},
+ {q:'Kada je useljenje?',k:['useljen','gotov','završ','zavrs','rok','kada','kad '],a:'@ROK'},
+ {q:'Kako izgleda plaćanje?',k:['plać','plac','kapar','rata','rate','predugovor','avans','uvjet'],a:'@PLACANJE'},
+ {q:'Mogu li kupiti stan kreditom?',k:['kredit','banka','banke','stambeni'],a:'@KREDIT'},
+ {q:'Je li PDV uključen i koji su porezi?',k:['pdv','porez','promet','troškovi kupnje','javni bilježnik','biljeznik'],a:'@PDV'},
+ {q:'Mogu li stranci kupiti stan?',k:['stran','foreign','eu ','državljan','drzavljan','njemač','nijem','austrij','sloven','talijan','madžar','češk'],a:'Državljani EU-a kupuju nekretnine u Hrvatskoj pod istim uvjetima kao hrvatski državljani. Za kupce izvan EU-a vrijede posebna pravila, pa nam se javite i rado ćemo pomoći.'},
+ {q:'Koliko je do mora i plaže?',k:['more','mora','plaž','plaz','soline','udaljen','centar','daleko'],a:'Do plaže Soline, centra Biograda i aquaparka Dalmaland ima oko 10 minuta hoda. Biograd je osvojio 1. mjesto u kategoriji „Kvaliteta života – mali gradovi” (prosinac 2025.).'},
+ {q:'Što je od opreme uključeno?',k:['oprem','kuhinj','namješt','namjest','klima','grijanj','kupaon','wc','ključ u ruke'],a:'Svaki stan ima klima-uređaj u svakoj prostoriji, podno grijanje u kupaonici, Hansgrohe tuš i slavine, Laufen WC školjku, dodatni WC, motorizirane rolete i komarnike. Stanovi se prodaju nenamješteni, a uređenje po sustavu „ključ u ruke“ nudimo po dogovoru.@KUHINJA'},
+ {q:'Mogu li stan iznajmljivati turistima?',k:['iznajm','najam','turist','apartman','investic','zarad','booking','airbnb'],a:'@NAJAM'},
+ {q:'Mogu li pogledati stan uživo?',k:['pogled','razgled','posjet','uživo','uzivo','vidjeti','obilaz'],a:'Naravno. Zgrada A je dovršena i isto je izvedena, pa uživo vidite točno ono što kupujete. Nazovite +385 91 947 5006 ili pišite na info@mp-premium.com i dogovorit ćemo termin.'},
+ {q:'Koliki su mjesečni troškovi zgrade?',k:['režij','rezij','pričuv','pricuv','mjesečn','mjesecn','održav','odrzav'],a:'@TROSKOVI'},
+];
+const ASK='Za točan odgovor javite nam se na +385 91 947 5006 ili info@mp-premium.com.';
+const ans=f=>f.a.replace(/@KUHINJA/,'').replace(/^@\w+$/,ASK);
+document.getElementById('faq').innerHTML=FAQ.map(f=>`<details><summary>${f.q}</summary><p>${ans(f)}</p></details>`).join('');
+{
+const btn=document.getElementById('chatbtn'),box=document.getElementById('chat'),log=document.getElementById('chatlog'),sug=document.getElementById('chatsug'),frm=document.getElementById('chatin'),q=document.getElementById('chatq');
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(t,who,html)=>{const d=document.createElement('div');d.className='msg '+who;if(html)d.innerHTML=t;else d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight};
+const norm=t=>' '+t.toLowerCase()+' ';
+function reply(text){
+  const t=norm(text);let best=null,score=0;
+  FAQ.forEach(f=>{const sc=f.k.reduce((n,k)=>n+(t.includes(k)?k.length:0),0);if(sc>score){score=sc;best=f}});
+  setTimeout(()=>{
+    if(best)say(esc(ans(best)),'bot',true);
+    else say('Hvala na pitanju! Na to ću vam najbolje odgovoriti osobno. Nazovite <a href="tel:+385919475006">+385 91 947 5006</a> ili pišite na <a href="mailto:info@mp-premium.com?subject='+encodeURIComponent('Pitanje: zgrada B')+'&body='+encodeURIComponent(text)+'">info@mp-premium.com</a>.','bot',true);
+  },350);
+}
+let opened=false;
+const open=v=>{box.hidden=!v;btn.setAttribute('aria-expanded',v);if(v){if(!opened){opened=true;say('Pozdrav! Pitajte me o stanovima u zgradi B: cijeni, opremi, lokaciji ili razgledavanju.','bot');}q.focus()}};
+btn.onclick=()=>open(box.hidden);document.getElementById('chatx').onclick=()=>{open(false);btn.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}});
+sug.innerHTML=FAQ.slice(0,8).map((f,i)=>`<button type="button" data-i="${i}">${f.q}</button>`).join('');
+sug.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[b.dataset.i];say(f.q,'me');reply(f.q)};
+frm.onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;say(v,'me');q.value='';reply(v)};
+}
 document.getElementById('alist').innerHTML=A.map(a=>`<div><b>${a[0]}</b><span>${a[1]} · ${m2(a[2])}</span><span class="pill ${a[3]?'no':'q'}" style="margin-top:6px">${a[3]?'Prodano':'Cijena na upit'}</span></div>`).join('');
 document.getElementById('pick').innerHTML='<option value="">Bilo koji slobodan stan</option>'+free.map(u=>`<option value="B-${u.id}">Zgrada B · ${u.id} · ${u.fl} · ${eur(u.m2*PRICE)}</option>`).join('');
 const G=[['hero','Vizualizacija projekta: zgrade, vrtovi i parking'],['zgrada-a-3','Zgrada A, ulaz i popločeni parking, stvarna fotografija'],['garden','Privatni vrt i terasa bez rubova u prizemlju'],['aerial','Pogled iz zraka na projekt'],['side','Zgrade i vrtovi'],['living','Dnevni boravak'],['lounge','Dnevni boravak s izlazom na terasu'],['kitchen','Kuhinja'],['bath','Kupaonica']];
