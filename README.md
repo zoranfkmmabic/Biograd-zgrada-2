@@ -19,3 +19,9 @@ GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
 - [ARCHITECTURE.md](ARCHITECTURE.md): tehnička struktura
 - [FEATURES.md](FEATURES.md): funkcionalnosti
 - [UI_UX.md](UI_UX.md): dizajn i korisničko iskustvo
+
+## 3D prikaz
+`js/zgrada3d.js` crta interaktivni 3D model zgrade B (Three.js r128, lokalno u `js/`). Model je ilustrativan, nije u mjerilu. Prikaz „Po etažama” razmakne katove i oboji stanove prema statusu iz niza `U`.
+
+## SEO
+Naslov i opis s ključnim riječima, jedan H1, schema.org (ApartmentComplex + Offer po stanu), Open Graph, `sitemap.xml`, `robots.txt` i `llms.txt` za AI agente. Kad se promijeni status ili cijena stana, ažurirajte i JSON-LD u `<head>` te `llms.txt`.

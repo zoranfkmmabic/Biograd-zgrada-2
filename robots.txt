@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zoranfkmmabic.github.io/Biograd-zgrada-2/sitemap.xml
