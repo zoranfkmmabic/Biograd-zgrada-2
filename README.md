@@ -1,0 +1,21 @@
+# MP Premium · Biograd na Moru · Zgrada B
+
+Statična web stranica za stambeni projekt na Putu Grande u Biogradu na Moru: završena **zgrada A** i nova **zgrada B** (6 stanova, 4.000 €/m², ulaz s istočne strane).
+
+## Pokretanje
+Nema build koraka. Otvorite `index.html` u pregledniku ili poslužite mapu bilo kojim statičkim serverom:
+
+```
+python -m http.server 8000
+```
+
+## Objava
+Javni link (GitHub Pages): https://zoranfkmmabic.github.io/Biograd-zgrada-2/
+
+GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
+
+## Dokumentacija
+- [CONCEPT.md](CONCEPT.md): ideja i ciljevi
+- [ARCHITECTURE.md](ARCHITECTURE.md): tehnička struktura
+- [FEATURES.md](FEATURES.md): funkcionalnosti
+- [UI_UX.md](UI_UX.md): dizajn i korisničko iskustvo
